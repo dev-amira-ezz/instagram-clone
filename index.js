@@ -32,14 +32,24 @@ const posts = [
 const mainEl = document.getElementById("main");
 for (let i = 0; i <= posts.length; i++) {
   mainEl.innerHTML += `
-    <img src="${posts[i].avatar}" alt="${posts[i].name} avatar" class="avatar-img" >
-    <h2 class="bold">${posts[i].name}</h2>
-    <p>${posts[i].location}</p> 
-    <img src="${posts[i].post}"> 
-    <button class="btn heart-btn"></button>   
-    <button class="btn comment-btn"></button> 
-    <button class="btn dm-btn"></button>
-    <p class="bold">${posts[i].likes} likes</p>
-    <p><span class="bold">${posts[i].username}</span> ${posts[i].comment}</p>
+    <div class="container">
+        <div class="post-header">
+            <img src="${posts[i].avatar}" alt="${posts[i].name} avatar" class="avatar-img" >
+            <div class="user-info">
+                <h2 class="bold">${posts[i].name}</h2>
+                <p>${posts[i].location}</p> 
+            </div>
+        </div>
+        <img class="post-img" src="${posts[i].post}" alt="An image posted by ${posts[i].username}" > 
+        <div class="buttons">
+            <button class="btn heart-btn" id="heart-btn"></button>   
+            <button class="btn comment-btn"></button> 
+            <button class="btn dm-btn"></button>
+        </div>
+        <div class="likes-comment">
+            <p class="bold">${posts[i].likes} likes</p>
+            <p><span class="bold">${posts[i].username}</span> ${posts[i].comment}</p>
+        </div>
+    </div>
     `;
 }

@@ -1,42 +1,64 @@
 html,
-body {
+body,
+h2,
+p {
   margin: 0;
   padding: 0;
+}
+
+body {
   /* Google Font "Source Sans 3 */
   font-family: "Source Sans 3", sans-serif;
+  background-color: #ededed;
+}
+
+header,
+main,
+.post-header,
+.buttons,
+.user-info,
+.likes-comment {
+  display: flex;
+}
+
+main,
+.user-info,
+.likes-comment {
+  flex-direction: column;
 }
 
 header {
-  display: flex;
   justify-content: space-between;
 }
 
-main {
-  display: flex;
-  flex-direction: column;
-  margin: auto;
-}
 #logo-img {
   width: 127px;
-  margin: 5px;
 }
 
 .avatar-img {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  margin: 5px;
+}
+
+.post-img {
+  width: 100%;
 }
 
 .bold {
   font-weight: 700;
 }
 
+/* Format buttons */
 .btn {
   display: inline-block;
   width: 23px;
   height: 23px;
   background-size: cover;
+  border: none;
+  align-items: space-between;
+  background-color: white;
+  margin-left: 10px;
 }
 
 .heart-btn {
@@ -49,4 +71,45 @@ main {
 
 .dm-btn {
   background-image: url("images/icon-dm.png");
+}
+
+/* Set up margins */
+header {
+  align-items: center;
+}
+
+h2,
+p {
+  margin-left: 10px;
+}
+
+h2 {
+  font-size: 13px;
+}
+
+p {
+  font-size: 12px;
+}
+
+header,
+.container {
+  background-color: white;
+}
+
+header {
+  margin-bottom: 2px;
+  padding: 10px;
+}
+
+.container {
+  margin-bottom: 20px;
+}
+
+.likes-comment {
+  padding: 0 10px 10px;
+}
+
+.buttons,
+.post-header {
+  margin: 10px;
 }
