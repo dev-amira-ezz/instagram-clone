@@ -36,9 +36,9 @@ for (let i = 0; i <= posts.length; i++) {
     <h2 class="bold">${posts[i].name}</h2>
     <p>${posts[i].location}</p> 
     <img src="${posts[i].post}"> 
-    <img src="images/icon-heart.png" class="icon">   
-    <img src="images/icon-comment.png" class="icon"> 
-    <img src="images/icon-dm.png" class="icon"> 
+    <button class="btn heart-btn"></button>   
+    <button class="btn comment-btn"></button> 
+    <button class="btn dm-btn"></button>
     <p class="bold">${posts[i].likes} likes</p>
     <p><span class="bold">${posts[i].username}</span> ${posts[i].comment}</p>
     `;

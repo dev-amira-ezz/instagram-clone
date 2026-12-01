@@ -11,6 +11,11 @@ header {
   justify-content: space-between;
 }
 
+main {
+  display: flex;
+  flex-direction: column;
+  margin: auto;
+}
 #logo-img {
   width: 127px;
   margin: 5px;
@@ -25,4 +30,23 @@ header {
 
 .bold {
   font-weight: 700;
+}
+
+.btn {
+  display: inline-block;
+  width: 23px;
+  height: 23px;
+  background-size: cover;
+}
+
+.heart-btn {
+  background-image: url("images/icon-heart.png");
+}
+
+.comment-btn {
+  background-image: url("images/icon-comment.png");
+}
+
+.dm-btn {
+  background-image: url("images/icon-dm.png");
 }
