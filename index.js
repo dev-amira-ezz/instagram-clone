@@ -65,7 +65,7 @@ function changeLikes(e) {
   const buttonID = e.target.id;
   const id = buttonID.slice(-1);
 
-  toggleLikes(id);
+  toggleLikes(id, buttonID);
   showChangedLikes(id);
 }
 
@@ -75,13 +75,16 @@ for (let likeButton of likeButtons) {
   likeButton.addEventListener("click", changeLikes);
 }
 
-function toggleLikes(id) {
+function toggleLikes(id, buttonID) {
+  const button = document.getElementById(buttonID);
   if (change) {
     posts[id].likes--;
     change = 0;
+    button.style = "background-color: white";
   } else {
     posts[id].likes++;
     change = 1;
+    button.style = "background-color: pink";
   }
 }
 

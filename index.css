@@ -10,6 +10,7 @@ body {
   /* Google Font "Source Sans 3 */
   font-family: "Source Sans 3", sans-serif;
   background-color: #ededed;
+  box-sizing: border-box;
 }
 
 header,
@@ -63,6 +64,11 @@ header {
   background-color: white;
   margin-left: 10px;
   cursor: pointer;
+  border-radius: 50%;
+}
+
+.btn:hover {
+  background-color: rgb(255, 255, 0, 0.5);
 }
 
 .heart-btn {
@@ -75,6 +81,15 @@ header {
 
 .dm-btn {
   background-image: url("images/icon-dm.png");
+}
+
+.heart-btn.is-active::before {
+  content: "";
+  position: absolute;
+  inset: 12px; /* Controls heart size inside the circle */
+  background-color: black;
+  -webkit-mask: url("heart-solid.svg") center / contain no-repeat;
+  mask: url("heart-solid.svg") center / contain no-repeat;
 }
 
 /* Set up margins */
