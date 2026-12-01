@@ -29,9 +29,11 @@ const posts = [
   },
 ];
 
-const mainEl = document.getElementById("main");
-for (let i = 0; i <= posts.length; i++) {
-  mainEl.innerHTML += `
+// Display posts from posts array
+function generatePosts() {
+  const mainEl = document.getElementById("main");
+  for (let i = 0; i < posts.length; i++) {
+    mainEl.innerHTML += `
     <div class="container">
         <div class="post-header">
             <img src="${posts[i].avatar}" alt="${posts[i].name} avatar" class="avatar-img" >
@@ -42,14 +44,49 @@ for (let i = 0; i <= posts.length; i++) {
         </div>
         <img class="post-img" src="${posts[i].post}" alt="An image posted by ${posts[i].username}" > 
         <div class="buttons">
-            <button class="btn heart-btn" id="heart-btn"></button>   
+            <button class="btn heart-btn" id="heart-btn-${i}"></button>   
             <button class="btn comment-btn"></button> 
             <button class="btn dm-btn"></button>
         </div>
         <div class="likes-comment">
-            <p class="bold">${posts[i].likes} likes</p>
-            <p><span class="bold">${posts[i].username}</span> ${posts[i].comment}</p>
+            <p class="bold"><span id="like-count-${i}">${posts[i].likes}</span> likes</p>
+            <p><span class="bold" id="username">${posts[i].username}</span> ${posts[i].comment}</p>
         </div>
     </div>
     `;
+  }
+}
+
+generatePosts();
+
+let change = 0;
+function changeLikes(e) {
+  // Get item id in posts array
+  const buttonID = e.target.id;
+  const id = buttonID.slice(-1);
+
+  toggleLikes(id);
+  showChangedLikes(id);
+}
+
+const likeButtons = document.querySelectorAll(".heart-btn");
+// loop over all like buttons
+for (let likeButton of likeButtons) {
+  likeButton.addEventListener("click", changeLikes);
+}
+
+function toggleLikes(id) {
+  if (change) {
+    posts[id].likes--;
+    change = 0;
+  } else {
+    posts[id].likes++;
+    change = 1;
+  }
+}
+
+function showChangedLikes(id) {
+  // display toggled likes
+  const likeCount = document.getElementById(`like-count-${id}`);
+  likeCount.textContent = posts[id].likes;
 }

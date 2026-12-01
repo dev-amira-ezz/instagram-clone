@@ -29,6 +29,9 @@ main,
 
 header {
   justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2px;
+  padding: 10px;
 }
 
 #logo-img {
@@ -59,6 +62,7 @@ header {
   align-items: space-between;
   background-color: white;
   margin-left: 10px;
+  cursor: pointer;
 }
 
 .heart-btn {
@@ -74,10 +78,6 @@ header {
 }
 
 /* Set up margins */
-header {
-  align-items: center;
-}
-
 h2,
 p {
   margin-left: 10px;
@@ -94,11 +94,6 @@ p {
 header,
 .container {
   background-color: white;
-}
-
-header {
-  margin-bottom: 2px;
-  padding: 10px;
 }
 
 .container {
