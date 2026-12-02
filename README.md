@@ -1,3 +1,17 @@
+#Instagram Clone
+
+## Author
+
+Amira Ezzeldin
+
+## Tools
+
+HTML, CSS and JavaScript
+
+## Live Demo
+
+[Click here for a live demo](https://dev-amira-ezz.github.io/instagram-clone/)
+
 ## About Scrimba
 
 At Scrimba our goal is to create the best possible coding school at the cost of a gym membership! 💜
